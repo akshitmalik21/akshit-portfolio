@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akshit Malik — Site Reliability Engineer</title>
+  <meta name="description" content="Akshit Malik — Site Reliability Engineer at Akamai. 5+ years keeping mission-critical platforms up. Kubernetes, AWS/Azure, AIOps, observability, automation." />
+  <meta name="author" content="Akshit Malik" />
+  <meta property="og:title" content="Akshit Malik — Site Reliability Engineer" />
+  <meta property="og:description" content="SRE @ Akamai · 20+ GiB/s platform · Kubernetes · AIOps · 99%+ SLA. Explore my mission-control portfolio." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a0e14" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,800;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════ BOOT SEQUENCE OVERLAY ══════════ -->
+  <div id="boot" aria-hidden="true">
+    <div class="boot-inner">
+      <pre id="boot-log"></pre>
+      <div class="boot-skip">press <kbd>ESC</kbd> or click to skip</div>
+    </div>
+  </div>
+
+  <!-- scroll progress -->
+  <div id="scrollbar-progress"></div>
+
+  <!-- cursor glow -->
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- background canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- ══════════ NAV ══════════ -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <a href="#home" class="logo mono"><span class="logo-prompt">~$</span> akshit<span class="accent">@</span>sre<span class="blink">▊</span></a>
+      <button id="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul id="nav-links">
+        <li><a href="#home" class="active">./home</a></li>
+        <li><a href="#metrics">./metrics</a></li>
+        <li><a href="#experience">./experience</a></li>
+        <li><a href="#projects">./projects</a></li>
+        <li><a href="#skills">./skills</a></li>
+        <li><a href="#terminal">./terminal</a></li>
+        <li><a href="#beyond">./beyond</a></li>
+        <li><a href="#contact">./contact</a></li>
+      </ul>
+      <div class="nav-status mono" title="Availability status">
+        <span class="pulse-dot"></span> OPERATIONAL
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <!-- ══════════ HERO ══════════ -->
+  <header id="home" class="section hero">
+    <div class="container">
+      <p class="mono pre-title reveal">// while(alive) { keep_systems_up(); }</p>
+      <h1 class="reveal">Akshit <span class="gradient-text">Malik</span></h1>
+      <h2 class="mono typing-line reveal">&gt; <span id="typed"></span><span class="blink">▊</span></h2>
+      <p class="hero-sub reveal">
+        Site Reliability Engineer @ <strong>Akamai</strong> — keeping a
+        <strong>20+ GiB/second</strong> Web Security Analytics platform fast, observable
+        and boring&nbsp;(the good kind). 5+ years of Kubernetes, cloud, AIOps and
+        automation across AWS &amp; Azure.
+      </p>
+
+      <div class="hero-badges reveal">
+        <span class="badge"><span class="pulse-dot"></span> On-call ready</span>
+        <span class="badge mono" id="uptime-badge" title="Time since I joined production">⏱ uptime: …</span>
+        <span class="badge">📟 MTTR-obsessed</span>
+        <span class="badge">🤖 AIOps builder</span>
+      </div>
+
+      <div class="hero-cta reveal">
+        <a class="btn btn-primary" href="#projects">deploy --view-projects</a>
+        <a class="btn btn-ghost" href="resume/Akshit_Malik_SRE_Resume.pdf" download>curl -O resume.pdf</a>
+        <a class="btn btn-ghost" href="https://topmate.io/akshit_malik/" target="_blank" rel="noopener">book 1:1 session</a>
+      </div>
+
+      <div class="hero-terminal reveal mono" aria-hidden="true">
+        <div class="ht-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ht-title">akshit@akamai: ~/prod</span></div>
+        <div class="ht-body">
+          <div>$ kubectl get engineer akshit -o wide</div>
+          <div class="ht-out">NAME     STATUS    ROLE      EXPERIENCE   RESTARTS   CLOUD</div>
+          <div class="ht-out">akshit   Running   SRE-II    5+ years     0          aws,azure</div>
+          <div>$ kubectl describe engineer akshit | grep -A2 Conditions</div>
+          <div class="ht-out">Conditions: CoffeeReady=True · PagerDutyAck&lt;2min · BurnoutPressure=Low</div>
+        </div>
+      </div>
+    </div>
+    <a href="#metrics" class="scroll-hint mono" aria-label="Scroll down">▼ scroll</a>
+  </header>
+
+  <!-- ══════════ METRICS / SLO DASHBOARD ══════════ -->
+  <section id="metrics" class="section">
+    <div class="container">
+      <p class="mono sec-label reveal">$ grafana-cli dashboard open impact.json</p>
+      <h2 class="sec-title reveal">Impact <span class="gradient-text">Dashboard</span></h2>
+      <p class="sec-sub reveal">Real numbers from production. No vanity metrics.</p>
+
+      <div class="gauges reveal">
+        <div class="gauge-card">
+          <svg viewBox="0 0 120 120" class="gauge" data-value="99.9"><circle class="gauge-bg" cx="60" cy="60" r="52"/><circle class="gauge-fill" cx="60" cy="60" r="52"/></svg>
+          <div class="gauge-num mono"><span class="count" data-target="99.9" data-decimals="1">0</span>%</div>
+          <div class="gauge-label">SLA adherence, multi-account envs</div>
+        </div>
+        <div class="gauge-card">
+          <svg viewBox="0 0 120 120" class="gauge" data-value="80"><circle class="gauge-bg" cx="60" cy="60" r="52"/><circle class="gauge-fill" cx="60" cy="60" r="52"/></svg>
+          <div class="gauge-num mono"><span class="count" data-target="80">0</span>%</div>
+          <div class="gauge-label">Faster deployments after client-migration re-architecture</div>
+        </div>
+        <div class="gauge-card">
+          <svg viewBox="0 0 120 120" class="gauge" data-value="40"><circle class="gauge-bg" cx="60" cy="60" r="52"/><circle class="gauge-fill" cx="60" cy="60" r="52"/></svg>
+          <div class="gauge-num mono"><span class="count" data-target="40">0</span>%</div>
+          <div class="gauge-label">Less troubleshooting time via Python/Bash automation</div>
+        </div>
+        <div class="gauge-card">
+          <svg viewBox="0 0 120 120" class="gauge" data-value="100"><circle class="gauge-bg" cx="60" cy="60" r="52"/><circle class="gauge-fill" cx="60" cy="60" r="52"/></svg>
+          <div class="gauge-num mono"><span class="count" data-target="100">0</span>%</div>
+          <div class="gauge-label">Manual config-map triage eliminated by my Topology Mapping Agent</div>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card reveal"><div class="stat-num mono"><span class="count" data-target="20">0</span>+ GiB/s</div><div class="stat-label">data ingested by the platform I keep reliable at Akamai</div></div>
+        <div class="stat-card reveal"><div class="stat-num mono">$<span class="count" data-target="40">0</span>k+</div><div class="stat-label">AWS cost saved upgrading 100+ EKS clusters</div></div>
+        <div class="stat-card reveal"><div class="stat-num mono"><span class="count" data-target="100">0</span>+</div><div class="stat-label">Helm charts authored &amp; maintained</div></div>
+        <div class="stat-card reveal"><div class="stat-num mono"><span class="count" data-target="50">0</span>+</div><div class="stat-label">microservices operated on EKS/AKS</div></div>
+        <div class="stat-card reveal"><div class="stat-num mono"><span class="count" data-target="25">0</span>%</div><div class="stat-label">less DevOps toil via promotion-automation pipeline</div></div>
+        <div class="stat-card reveal"><div class="stat-num mono">24/7</div><div class="stat-label">production support across platforms</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ EXPERIENCE (PIPELINE) ══════════ -->
+  <section id="experience" class="section">
+    <div class="container">
+      <p class="mono sec-label reveal">$ git log --career --oneline --graph</p>
+      <h2 class="sec-title reveal">Career <span class="gradient-text">Pipeline</span></h2>
+      <p class="sec-sub reveal">Every stage passed. Zero rollbacks.</p>
+
+      <div class="pipeline">
+        <div class="pipe-line" aria-hidden="true"><div class="pipe-fill"></div></div>
+
+        <article class="pipe-stage reveal">
+          <div class="pipe-node mono" data-stage="deploy">▲</div>
+          <div class="pipe-card">
+            <header>
+              <span class="pipe-tag now">CURRENT · PROD</span>
+              <h3>Site Reliability Engineer II <span class="at">@ Akamai</span></h3>
+              <p class="mono pipe-dates">Sep 2025 → present · Remote</p>
+            </header>
+            <ul>
+              <li>Own <strong>SLIs/SLOs &amp; error budgets</strong> for a customer-facing Web Security Analytics platform ingesting <strong>20+ GiB/second</strong>; SME for high-severity incidents (escalations, paging, postmortems).</li>
+              <li>Built an <strong>end-to-end SECESC agent</strong> — AI orchestration on GPU servers that automates incident triage and cuts on-call toil.</li>
+              <li>Engineered a <strong>Topology Mapping Agent (TMA)</strong> that maps live ingestion topology, resolves Kafka consumer↔app ownership &amp; lag — killing 100% of manual config-map spelunking during triage.</li>
+              <li>Shipped an <strong>SRE agent for PagerDuty triage &amp; remediation</strong>, improving alert signal-to-noise.</li>
+              <li>Grafana dashboards + alerting engineered to move <strong>MTTD &amp; MTTR</strong>, not just look pretty.</li>
+            </ul>
+            <div class="chip-row mono"><span>Kubernetes</span><span>Kafka</span><span>GPU/AI</span><span>Grafana</span><span>Python</span><span>MCP</span></div>
+          </div>
+        </article>
+
+        <article class="pipe-stage reveal">
+          <div class="pipe-node mono" data-stage="test">●</div>
+          <div class="pipe-card">
+            <header>
+              <span class="pipe-tag">STAGE 2</span>
+              <h3>Site Reliability Engineer <span class="at">@ Innovaccer</span></h3>
+              <p class="mono pipe-dates">Oct 2023 → Aug 2025 · Noida</p>
+            </header>
+            <ul>
+              <li>Ran <strong>50+ containerized services</strong> on AWS EKS &amp; Azure AKS with <strong>ArgoCD GitOps</strong>; Ingress NGINX for service-to-service traffic.</li>
+              <li>Authored <strong>100+ Helm charts</strong>; automated ops with Python + Rundeck + CI/CD (Jenkins, GitLab, GitHub Actions).</li>
+              <li><strong>99%+ SLA</strong> across multi-account environments; promotion-automation pipeline cut DevOps involvement by <strong>25%</strong>.</li>
+              <li>Upgraded <strong>100+ EKS clusters</strong> to latest Kubernetes — saved <strong>$40k+</strong>; secrets hardened with HashiCorp Vault.</li>
+            </ul>
+            <div class="chip-row mono"><span>EKS/AKS</span><span>ArgoCD</span><span>Helm</span><span>Vault</span><span>Rundeck</span></div>
+          </div>
+        </article>
+
+        <article class="pipe-stage reveal">
+          <div class="pipe-node mono" data-stage="build">■</div>
+          <div class="pipe-card">
+            <header>
+              <span class="pipe-tag">STAGE 1</span>
+              <h3>DevOps Engineer <span class="at">@ Unthinkable Solutions</span></h3>
+              <p class="mono pipe-dates">Oct 2021 → Oct 2023 · Gurugram</p>
+            </header>
+            <ul>
+              <li>Deployed <strong>10+ end-to-end monolithic applications</strong> with automated build-test-release pipelines on ECS (Fargate) &amp; EKS.</li>
+              <li><strong>Zero-touch Jenkins deployments</strong> for monolith and distributed architectures.</li>
+              <li>Security hardening: SonarQube, ECR image scanning, ModSecurity rules on Nginx.</li>
+              <li>Defined KPIs, monthly metrics &amp; escalation processes that kept SLAs green.</li>
+            </ul>
+            <div class="chip-row mono"><span>ECS</span><span>Jenkins</span><span>SonarQube</span><span>Nginx</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="certs reveal">
+        <div class="cert mono">🏅 AWS Certified Solutions Architect '23</div>
+        <div class="cert mono">🏅 HashiCorp Certified '23</div>
+        <div class="cert mono">🎓 B.Tech CS &amp; IT, AKTU — 85%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ PROJECTS (INCIDENT-STYLE CARDS) ══════════ -->
+  <section id="projects" class="section">
+    <div class="container">
+      <p class="mono sec-label reveal">$ kubectl get projects -n production --show-labels</p>
+      <h2 class="sec-title reveal">Flagship <span class="gradient-text">Projects</span></h2>
+      <p class="sec-sub reveal">Written up like postmortems — because that's how SREs tell stories.</p>
+
+      <div class="proj-grid">
+        <article class="proj-card reveal tilt">
+          <div class="proj-head mono"><span class="sev sev1">IMPACT: HIGH</span><span class="proj-id">#PROJ-001</span></div>
+          <h3>SECESC Agent <span class="proj-sub">— AI-orchestrated incident triage</span></h3>
+          <p class="mono proj-meta">runtime: GPU servers · stack: AI orchestration, LLM, MCP, Python</p>
+          <dl>
+            <dt>Problem</dt><dd>High-severity Web Security events demanded slow, manual, repetitive triage from on-call engineers.</dd>
+            <dt>Fix</dt><dd>Built an end-to-end agent that ingests events, correlates context and produces triage decisions automatically — deployed on GPU infrastructure.</dd>
+            <dt>Result</dt><dd>Dramatically reduced triage time and on-call toil; faster first-response on the events that matter.</dd>
+          </dl>
+          <div class="proj-status mono"><span class="pulse-dot"></span> resolved · running in prod</div>
+        </article>
+
+        <article class="proj-card reveal tilt">
+          <div class="proj-head mono"><span class="sev sev1">IMPACT: HIGH</span><span class="proj-id">#PROJ-002</span></div>
+          <h3>Topology Mapping Agent <span class="proj-sub">— know your ingestion flow, instantly</span></h3>
+          <p class="mono proj-meta">stack: Kafka, Kubernetes, Python · consumers ↔ apps ↔ lag</p>
+          <dl>
+            <dt>Problem</dt><dd>Finding which Kafka consumer belonged to which ingestion app meant manually digging through config maps — on every single triage.</dd>
+            <dt>Fix</dt><dd>End-to-end agent that auto-maps live ingestion topology, resolves consumer ownership and surfaces lag per component.</dd>
+            <dt>Result</dt><dd><strong>100% of manual config-map inspection eliminated</strong> from initial triage. Minutes → seconds.</dd>
+          </dl>
+          <div class="proj-status mono"><span class="pulse-dot"></span> resolved · running in prod</div>
+        </article>
+
+        <article class="proj-card reveal tilt">
+          <div class="proj-head mono"><span class="sev sev2">IMPACT: MED-HIGH</span><span class="proj-id">#PROJ-003</span></div>
+          <h3>SRE Agent for PagerDuty <span class="proj-sub">— alert triage &amp; remediation assist</span></h3>
+          <p class="mono proj-meta">stack: PagerDuty API, Python, AIOps</p>
+          <dl>
+            <dt>Problem</dt><dd>On-call fatigue: noisy pages, repetitive first-steps, context scattered across tools.</dd>
+            <dt>Fix</dt><dd>An agent that assists PD alert triage and remediation — gathers context, suggests next actions, executes safe runbook steps.</dd>
+            <dt>Result</dt><dd>Better signal-to-noise, less manual effort per page, calmer on-call rotations.</dd>
+          </dl>
+          <div class="proj-status mono"><span class="pulse-dot"></span> resolved · running in prod</div>
+        </article>
+
+        <article class="proj-card reveal tilt">
+          <div class="proj-head mono"><span class="sev sev2">IMPACT: MED-HIGH</span><span class="proj-id">#PROJ-004</span></div>
+          <h3>EKS Fleet Upgrade <span class="proj-sub">— 100+ clusters, zero drama</span></h3>
+          <p class="mono proj-meta">stack: EKS, Jenkins, Helm · scale: 100+ clusters</p>
+          <dl>
+            <dt>Problem</dt><dd>A fleet of 100+ EKS clusters drifting toward end-of-support — and AWS Extended Support bills.</dd>
+            <dt>Fix</dt><dd>Jenkins-orchestrated upgrade waves to the latest Kubernetes version with validation gates.</dd>
+            <dt>Result</dt><dd><strong>$40k+ saved</strong>, fleet current, no customer-facing downtime.</dd>
+          </dl>
+          <div class="proj-status mono"><span class="pulse-dot"></span> resolved · fleet healthy</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ SKILLS ══════════ -->
+  <section id="skills" class="section">
+    <div class="container">
+      <p class="mono sec-label reveal">$ helm show values akshit/skills</p>
+      <h2 class="sec-title reveal">Skill <span class="gradient-text">Matrix</span></h2>
+
+      <div class="skill-grid">
+        <div class="skill-card reveal"><h3 class="mono">☸ kubernetes:</h3><div class="chip-row"><span>Kubernetes</span><span>Helm</span><span>ArgoCD</span><span>Ingress NGINX</span><span>Cert Manager</span><span>Operators</span><span>Crossplane</span><span>Docker</span></div></div>
+        <div class="skill-card reveal"><h3 class="mono">☁ cloud:</h3><div class="chip-row"><span>AWS (EKS · ECS · EC2 · VPC · RDS · S3 · Fargate)</span><span>Azure (AKS · EntraID · Databricks)</span><span>GCP</span></div></div>
+        <div class="skill-card reveal"><h3 class="mono">📈 observability:</h3><div class="chip-row"><span>Prometheus</span><span>Grafana</span><span>Datadog</span><span>OpenTelemetry</span><span>ELK/OpenSearch</span><span>New Relic</span><span>CloudWatch</span><span>Fluentd</span></div></div>
+        <div class="skill-card reveal"><h3 class="mono">🤖 ai-infra:</h3><div class="chip-row"><span>GPU cluster ops</span><span>ML/AI inference deploys</span><span>CI/CD for ML</span><span>LLM/Claude · MCP</span><span>AI orchestration</span><span>GPU capacity &amp; cost planning</span></div></div>
+        <div class="skill-card reveal"><h3 class="mono">🔁 ci/cd &amp; iac:</h3><div class="chip-row"><span>GitHub Actions</span><span>Jenkins</span><span>GitLab CI</span><span>ArgoCD</span><span>Terraform</span><span>Helm</span><span>Rundeck</span></div></div>
+        <div class="skill-card reveal"><h3 class="mono">🌐 net &amp; protocols:</h3><div class="chip-row"><span>Linux (strong)</span><span>TCP/IP</span><span>DNS</span><span>Load balancing</span><span>gRPC</span><span>WebSocket</span><span>OAuth / OIDC</span></div></div>
+        <div class="skill-card reveal"><h3 class="mono">🐍 code:</h3><div class="chip-row"><span>Python</span><span>Bash</span><span>DSA</span><span>System Design</span><span>Distributed Systems</span></div></div>
+        <div class="skill-card reveal"><h3 class="mono">🔐 security &amp; data:</h3><div class="chip-row"><span>HashiCorp Vault</span><span>IAM</span><span>WAF</span><span>SonarQube</span><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span><span>Kafka-MSK</span><span>Snowflake</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ INTERACTIVE TERMINAL ══════════ -->
+  <section id="terminal" class="section">
+    <div class="container">
+      <p class="mono sec-label reveal">$ ssh visitor@akshit.dev</p>
+      <h2 class="sec-title reveal">Talk to my <span class="gradient-text">Terminal</span></h2>
+      <p class="sec-sub reveal">A portfolio that says it's for an SRE should prove it. Type <code>help</code> to start.</p>
+
+      <div class="term reveal" id="live-term">
+        <div class="ht-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ht-title mono">visitor@akshit-portfolio: ~</span></div>
+        <div class="term-body mono" id="term-body" tabindex="0" aria-label="Interactive terminal. Type help for commands.">
+          <div class="term-hist" id="term-hist"></div>
+          <div class="term-input-line">
+            <span class="term-prompt">visitor@akshit:~$&nbsp;</span><input id="term-input" type="text" autocomplete="off" spellcheck="false" aria-label="terminal input" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ BEYOND TECH ══════════ -->
+  <section id="beyond" class="section">
+    <div class="container">
+      <p class="mono sec-label reveal">$ cat /etc/akshit/interests.conf</p>
+      <h2 class="sec-title reveal">Beyond the <span class="gradient-text">Pager</span></h2>
+      <div class="beyond-grid">
+        <div class="beyond-card reveal"><span class="b-emoji">🏏</span><h3>Cricket</h3><p>Strategy, teamwork under pressure — basically incident response with a bat.</p></div>
+        <div class="beyond-card reveal"><span class="b-emoji">✈️</span><h3>Travel</h3><p>New places, new cultures — multi-region redundancy for the mind.</p></div>
+        <div class="beyond-card reveal"><span class="b-emoji">📷</span><h3>Photography &amp; Food</h3><p>Patience, precision, and appreciating the details — every photo and meal tells a story.</p></div>
+        <div class="beyond-card reveal"><span class="b-emoji">🏃</span><h3>Athletics</h3><p>Running, hiking, temple visits — keeping my own error budget healthy.</p></div>
+        <div class="beyond-card reveal"><span class="b-emoji">🌌</span><h3>Curious Learner</h3><p>From the universe to insects to history — curiosity never hits its rate limit.</p></div>
+        <div class="beyond-card reveal"><span class="b-emoji">🎙</span><h3>Mentorship</h3><p>I mentor engineers 1:1 on DevOps/SRE careers. <a href="https://topmate.io/akshit_malik/" target="_blank" rel="noopener">Book a session →</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ CONTACT ══════════ -->
+  <section id="contact" class="section">
+    <div class="container">
+      <p class="mono sec-label reveal">$ echo "let's build something reliable" | mail akshit</p>
+      <h2 class="sec-title reveal">Open a <span class="gradient-text">Connection</span></h2>
+      <p class="sec-sub reveal">Open to SRE/DevOps roles, collaborations and mentorship. Handshake guaranteed — no timeout.</p>
+
+      <div class="contact-grid reveal">
+        <a class="contact-card" href="mailto:career.akshit@gmail.com"><span class="c-icon">✉️</span><span class="mono c-label">SMTP</span><span class="c-val">career.akshit@gmail.com</span></a>
+        <a class="contact-card" href="https://linkedin.com/in/careerakshit" target="_blank" rel="noopener"><span class="c-icon">💼</span><span class="mono c-label">LINKEDIN</span><span class="c-val">/in/careerakshit</span></a>
+        <a class="contact-card" href="https://wa.me/919719129353" target="_blank" rel="noopener"><span class="c-icon">📱</span><span class="mono c-label">WHATSAPP</span><span class="c-val">+91 97191 29353</span></a>
+        <a class="contact-card" href="https://topmate.io/akshit_malik/" target="_blank" rel="noopener"><span class="c-icon">🎯</span><span class="mono c-label">MENTORSHIP</span><span class="c-val">topmate.io/akshit_malik</span></a>
+      </div>
+
+      <div class="hire-banner reveal mono">
+        <span class="pulse-dot"></span> status: <strong>open to SRE III opportunities</strong> · response SLO: &lt; 24h
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="container mono">
+      <p>© <span id="year"></span> Akshit Malik · built with vanilla HTML/CSS/JS — no frameworks were paged during the making of this site.</p>
+      <p class="footer-hint">psst — try the Konami code (↑↑↓↓←→←→BA) for a chaos experiment 🐒</p>
+    </div>
+  </footer>
+
+  <!-- chaos monkey toast -->
+  <div id="toast" class="mono" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
